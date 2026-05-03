@@ -26,7 +26,7 @@
   }
 
   // 目录缩进：一级 0pt，二级 2em
-  set outline(indent: (0pt, 2em))
+  set outline(indent: 2em)
 
   // 目录条目样式
   show outline.entry: entry => block(

@@ -55,7 +55,7 @@
   set page(numbering: "1", number-align: center + bottom)
 
   // Chinese paragraph style: 2em first-line indent on all paragraphs
-  set par(first-line-indent: 2em, all: true)
+  set par(first-line-indent: 2em)
 
   // Suppress auto-numbering — users provide their own heading numbers
   set heading(numbering: none)
