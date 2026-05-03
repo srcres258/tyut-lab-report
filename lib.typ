@@ -15,6 +15,7 @@
   show-day: true,
   fonts: (:),
   info: (:),
+  university-logo: none,
 ) = {
   // 合并默认参数
   fonts = 字体 + fonts
@@ -42,7 +43,7 @@
     doc: doc.with(fonts: fonts, info: info),
 
     // 封面 — pre-bind 所有参数
-    cover: cover.with(is-practice: is-practice, show-day: show-day, fonts: fonts, info: info),
+    cover: cover.with(is-practice: is-practice, show-day: show-day, fonts: fonts, info: info, university-logo: university-logo),
 
     // 目录页 — pre-bind fonts
     outline-page: outline-page.with(fonts: fonts),

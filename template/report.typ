@@ -7,6 +7,7 @@
 ) = documentclass(
   is-practice: false,
   show-day: true,
+  university-logo: "../assets/tyut-logo.png",
   info: (
     course-name: "大学物理实验",
     experiment-name: "基本电路测量",

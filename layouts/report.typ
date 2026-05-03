@@ -25,6 +25,9 @@
 // Creates a centered visible title AND an invisible level-1
 // heading for TOC detection. The body (`it`) is rendered below.
 #let experiment(fonts: (:), title: "", it) = {
+  // Separate each experiment onto its own page
+  pagebreak(weak: true)
+
   fonts = 字体 + fonts
 
   // Invisible level-1 heading for TOC detection
@@ -71,7 +74,8 @@
   show figure: it => { it; v(0pt) }
 
   // Fix: disable first-line indent for list items
-  show list.item: it => { set par(first-line-indent: 0em); it }
+  show list.item: it => { set par(first-line-indent: 0em);   it
+}
 
   it
 }
