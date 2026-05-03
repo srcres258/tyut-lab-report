@@ -9,10 +9,16 @@ Typst package (Typst 0.13.0+) for Taiyuan University of Technology lab/practice 
 typst compile --root . template/report.typ -f pdf
 
 # Validate package imports (no PDF output)
-typst compile --root . -e '#import "lib.typ": documentclass; documentclass()' /dev/null
+echo '#import "lib.typ": documentclass; documentclass()' | typst compile --root . -f pdf - /dev/null
+
+# Check typst.toml parse (exit code 0 = ok)
+echo 'none' | typst compile --root . -f pdf - /dev/null
 
 # Extract PDF text for inspection
 pdftotext -f 1 -l 1 template/report.pdf - | grep "太原理工大学"
+
+# List available system fonts (for font override config)
+typst fonts
 ```
 
 There is **no build system**, **no package manager**, **no CI** — only `typst compile`.
@@ -30,6 +36,30 @@ The central function is `documentclass()` in `lib.typ`. It takes configuration, 
 
 Users never call page functions directly — they always destructure from `documentclass()` first. This pre-binds fonts and info via `.with()` so individual page functions receive all context.
 
+The returned dictionary also exports the merged `fonts` and `info` dicts:
+```typst
+#let cls = documentclass(info: (course-name: "物理"))
+#cls.info.course-name  // → "物理" (user override)
+#cls.fonts.宋体         // → merged font array
+```
+
+### Parameters
+
+| Param | Type | Default | Description |
+|-------|------|---------|-------------|
+| `is-practice` | bool | `false` | `true` = practice report, `false` = lab report |
+| `show-day` | bool | `true` | `true` = YYYY年M月D日, `false` = YYYY年M月 |
+| `fonts` | dict | `(:)` | Override font families (merged with `utils/style.typ` defaults) |
+| `info` | dict | `(:)` | Merged with defaults — see README for all fields |
+| `university-logo` | content/none | `none` | Pass `image("path/to/logo.png", height: 45mm)` to replace the text logo on cover |
+
+### Pre-binding behavior
+
+All returned functions **except `experiment`** are pre-bound via `.with()`:
+- `doc`, `cover`, `outline-page`, `content-area` — pre-bound with `fonts:` (and `info:` where needed)
+- `experiment` — NOT pre-bound; it merges fonts internally. Pass `fonts:` explicitly if you need font overrides in experiments.
+- `reset-page-number` — no bindings needed
+
 ## Source layout
 
 ```
@@ -39,6 +69,7 @@ pages/cover.typ    → cover()
 pages/outline.typ  → outline-page()
 utils/style.typ    → 字号 (font-size dict), 字体 (font-family fallback dict)
 template/report.typ → user-facing example
+assets/tyut-logo.png → university logo (used in template with university-logo param)
 ```
 
 ## File convention: 4-section structure
@@ -55,6 +86,8 @@ Every page file follows this pattern (see `pages/cover.typ` as reference):
 - User sub-sections use `==` (Typst level-2 headings) which auto-appear in `outline()`.
 - `outline-page()` calls `outline(depth: 2)` with custom `outline.entry` styling.
 - Level-1 TOC entries: 黑体/四号/25pt above. Level-2: 宋体/小四/2em indent/14pt above.
+- `outline-page()` itself creates an invisible level-1 heading ("目　　录") for its own TOC entry.
+- Heading auto-numbering is **suppressed** (`set heading(numbering: none)` in `content-area()`) — users provide their own numbering in heading text (e.g., `== 一. 实验目的`).
 
 ## Page numbering
 
@@ -69,7 +102,7 @@ Do **not** introduce these without explicit discussion:
 - Font file bundling (`fonts/` directory)
 - Multi-degree types (bachelor/master/doctor)
 - Bilingual support, bibliography, appendix, table-of-figures, declarations page
-- Interactive PDF form elements (checkboxes are decorative Unicode: □/☑)
+- Interactive PDF form elements (checkboxes in `cover.typ` use native Typst `box(stroke:)` — non-interactive)
 - Hardcoded experiment count or section names
 - `first-line-indent: 2em, all: true` outside `content-area()` (covers/outlines should not indent)
 - Pre-compiled PDFs or CI/CD config
@@ -80,8 +113,8 @@ Three families in `utils/style.typ`, each with multi-platform fallback chains:
 
 | Family | Latin cover | Primary CJK | Fallbacks |
 |--------|------------|-------------|-----------|
-| 宋体 | Times New Roman | Source Han Serif SC | Noto Serif CJK SC, SimSun, Songti SC, STSongti |
-| 黑体 | Arial | Source Han Sans SC | Noto Sans CJK SC, SimHei, Heiti SC, STHeiti |
+| 宋体 | Times New Roman | Source Han Serif SC | Source Han Serif, Noto Serif CJK SC, SimSun, Songti SC, STSongti |
+| 黑体 | Arial | Source Han Sans SC | Source Han Sans, Noto Sans CJK SC, SimHei, Heiti SC, STHeiti |
 | 楷体 | Times New Roman | KaiTi | Kaiti SC, STKaiti |
 
 Fonts are NOT bundled — users must have at least one CJK font installed per family. Override via `fonts:` param:
@@ -99,7 +132,7 @@ Fonts are NOT bundled — users must have at least one CJK font installed per fa
 
 ## .gitignore
 
-Only ignores `*.pdf`. The pre-compiled `template/report.pdf` is tracked intentionally as a reference output.
+Only ignores `*.pdf`. The pre-compiled `template/report.pdf` exists on disk as a reference output but is **not tracked** in git (ignored by the wildcard rule). Recompile when source changes.
 
 ## Development plan
 
