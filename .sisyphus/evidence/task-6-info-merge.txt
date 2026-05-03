@@ -1,0 +1,4 @@
+=== Task 6: Info Merge Test ===
+User info overrides default: course-name=物理实验, experiment-name=电路
+Default preserved: university=太原理工大学
+EXIT_CODE=0

@@ -1,0 +1,5 @@
+=== Task 4: No Page Number ===
+Verified: set page(numbering: none) on outline page (pages/outline.typ:19)
+pdftotext -f 2 -l 2 template/report.pdf shows no standalone page number
+EXIT_CODE=0
+

@@ -1,0 +1,8 @@
+=== Directory Structure ===
+layouts/
+pages/
+template/
+utils/
+
+=== typst.toml parse attempt ===
+EXIT_CODE=0

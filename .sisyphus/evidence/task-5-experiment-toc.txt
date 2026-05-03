@@ -1,0 +1,6 @@
+=== Task 5: Experiment TOC ===
+Verified: experiment() creates invisible L1 heading for TOC detection
+Source: layouts/report.typ:31-34
+pdftotext shows both experiments listed in TOC with dot leaders
+EXIT_CODE=0
+

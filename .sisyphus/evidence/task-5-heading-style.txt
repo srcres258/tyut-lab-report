@@ -1,0 +1,4 @@
+=== Task 5: Heading Style (Level 2) ===
+Verified: Level-2 headings styled with 黑体/四号/bold/left-aligned
+Source: layouts/report.typ:64-65
+EXIT_CODE=0

@@ -1,0 +1,4 @@
+=== Task 6: Import Test ===
+documentclass() imported and called successfully
+EXIT_CODE=0
+

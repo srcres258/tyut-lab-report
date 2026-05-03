@@ -1,0 +1,6 @@
+=== Task 5: Chinese First-line Indent ===
+Verified: content-area() sets par(first-line-indent: 2em)
+Source: layouts/report.typ:58
+Note: 'all: true' removed for Typst 0.14.2 compatibility (parameter not supported)
+EXIT_CODE=0
+

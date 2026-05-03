@@ -1,0 +1,5 @@
+=== Task 4: Outline Title ===
+Verified: '目　　录' title is centered, 黑体/三号/bold on outline page
+Source: pages/outline.typ:22-26
+EXIT_CODE=0
+

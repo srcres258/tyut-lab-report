@@ -1,0 +1,24 @@
+=== typst.toml Verification ===
+--- typst.toml content ---
+[package]
+name = "tyut-lab-report"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["srcres258"]
+license = "MIT"
+description = "太原理工大学实验/实践报告模板。Taiyuan University of Technology Lab/Practice Report Template."
+repository = "https://github.com/srcres258/tyut-lab-report"
+keywords = ["Taiyuan University of Technology", "lab-report", "practice-report"]
+categories = ["report"]
+compiler = "0.13.0"
+
+[template]
+path = "template"
+entrypoint = "report.typ"
+thumbnail = "thumbnail.png"
+
+--- Key checks ---
+name = "tyut-lab-report"
+version = "0.1.0"
+authors = ["srcres258"]
+All metadata checks passed
