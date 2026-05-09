@@ -30,6 +30,9 @@
 
   fonts = 字体 + fonts
 
+  // Page header: current experiment name, same font size as page number (小四 / 12pt)
+  set page(header: align(center, text(font: fonts.宋体, size: 字号.小四, title)))
+
   // Invisible level-1 heading for TOC detection
   {
     set text(size: 0pt, fill: white)
