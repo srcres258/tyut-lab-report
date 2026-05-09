@@ -57,8 +57,21 @@ The returned dictionary also exports the merged `fonts` and `info` dicts:
 
 All returned functions **except `experiment`** are pre-bound via `.with()`:
 - `doc`, `cover`, `outline-page`, `content-area` — pre-bound with `fonts:` (and `info:` where needed)
-- `experiment` — NOT pre-bound; it merges fonts internally. Pass `fonts:` explicitly if you need font overrides in experiments.
+- `experiment` — NOT pre-bound with `info:` (it doesn't need it), but it DOES merge fonts with defaults internally (`fonts = 字体 + fonts`). Users only need to pass `fonts:` if they want custom overrides.
 - `reset-page-number` — no bindings needed
+
+### Page numbering cascade
+
+`doc()` sets an initial page numbering default (`numbering: "1"`, `number-align: center`), but each subsequent page function overrides it:
+- `cover()` → `set page(numbering: none)`
+- `outline-page()` → `set page(numbering: none)`
+- `content-area()` → `set page(numbering: "1", number-align: center + bottom)`
+
+This means `doc()`'s numbering setting only matters for content that falls outside the three page functions — which should be nothing in normal use.
+
+### `experiment()` page header
+
+Each `experiment(title: "实验一")` call sets a centered page header showing the experiment title in 宋体/小四 (same font size as page numbers). This is done inside `experiment()` via `set page(header: ...)`. If you modify `experiment()`, preserve or intentionally change this behavior.
 
 ## Source layout
 
@@ -133,6 +146,14 @@ Fonts are NOT bundled — users must have at least one CJK font installed per fa
 ## .gitignore
 
 Only ignores `*.pdf`. The pre-compiled `template/report.pdf` exists on disk as a reference output but is **not tracked** in git (ignored by the wildcard rule). Recompile when source changes.
+
+## Font warnings are expected
+
+When compiling without CJK fonts installed, Typst emits warnings like `unknown font family: arial`, `unknown font family: source han sans sc`, etc. These are **non-fatal** — the PDF still generates (exit 0) with whatever fallback fonts Typst finds. Only a non-zero exit code indicates a real problem. Users must install at least one CJK font per family for proper visual output; override via `fonts:` param when needed.
+
+## `thumbnail.png`
+
+`typst.toml` references `thumbnail = "thumbnail.png"` under `[template]`. This file does **not** exist in the repo. It is required for Typst Universe template submission but optional for local development. Create one before publishing to Typst Universe.
 
 ## Development plan
 
